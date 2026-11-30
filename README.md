@@ -10,6 +10,14 @@ Built for multilingual teams and FMCG marketing — not a tech-product database.
 
 **DOI:** [10.5281/zenodo.23765999](https://doi.org/10.5281/zenodo.23765999) · **Hugging Face:** [datasets/eventthing/venue-library](https://huggingface.co/datasets/eventthing/venue-library) · **Kaggle:** [datasets/eventthing/venue-library](https://www.kaggle.com/datasets/eventthing/venue-library)
 
+## What it looks like
+
+Live site: **https://eventthing-ai.github.io/venue-library/**
+
+| Home | Search | City picks |
+|:--:|:--:|:--:|
+| [![Venue library home](docs/images/venue-library-home.png)](https://eventthing-ai.github.io/venue-library/) | [![Venue search](docs/images/venue-library-search.png)](https://eventthing-ai.github.io/venue-library/search.html) | [![City picks](docs/images/venue-library-picks.png)](https://eventthing-ai.github.io/venue-library/) |
+
 ---
 
 ## What this is
