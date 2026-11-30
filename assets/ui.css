@@ -1,0 +1,96 @@
+/* ============================================================
+   VENUE INDEX · 统一设计系统 v1
+   所有页面在各自 CSS 之后加载本文件，用于统一比例、字号、间距
+   ============================================================ */
+:root{
+  /* 颜色 */
+  --ink:#0c0c0c; --paper:#f3f1ea; --card:#fffdf9; --line:#0c0c0c;
+  --soft:#d9d4c8; --muted:#6d6a62; --hi:#ff4a1f; --blue:#1b39ff;
+  /* 尺度 */
+  --w:1240px; --gut:28px;
+  --s1:8px; --s2:12px; --s3:16px; --s4:24px; --s5:32px; --s6:48px; --s7:64px;
+  --bd:2px;
+  /* 字号 */
+  --t-xs:11px; --t-sm:12.5px; --t-base:15px; --t-md:17px;
+  --t-lg:22px; --t-xl:28px; --t-2xl:44px; --t-3xl:64px;
+}
+
+/* 容器统一 */
+.wrap{max-width:var(--w) !important;margin:0 auto !important;padding:0 var(--gut) !important}
+
+/* 顶栏统一 */
+header.site, header{min-height:64px}
+header .bar, header.site .wrap{height:64px;display:flex;align-items:center;gap:12px;padding:0}
+.brand, .logo{font-size:19px !important;font-weight:800 !important;letter-spacing:-.02em !important}
+.brand em, .logo em, .logo .en{font-size:11px !important;letter-spacing:.16em;background:var(--ink);color:var(--paper);padding:2px 7px;font-style:normal}
+nav, .secnav{font-size:12.5px;letter-spacing:.06em}
+.secnav a{padding:8px 12px;border:var(--bd) solid var(--line);background:var(--card);font-weight:800;font-size:12px;text-decoration:none;color:var(--ink)}
+.secnav a:hover{background:var(--ink);color:var(--paper)}
+
+/* 页头统一：kicker + 标题 + 描述 */
+.pagehead{padding:var(--s7) 0 var(--s4);border-bottom:var(--bd) solid var(--line);margin-bottom:var(--s5)}
+.pagehead .kicker{font-size:var(--t-xs);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.pagehead h1{margin:12px 0 0;font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spacing:-.04em;font-weight:800}
+.pagehead h1 em{font-style:normal;color:var(--hi)}
+.pagehead p{margin:14px 0 0;max-width:660px;font-size:var(--t-base);color:#3c3a35;line-height:1.6}
+
+/* 数字条统一 */
+.stats, .nums{display:grid;grid-template-columns:repeat(4,1fr);border:var(--bd) solid var(--line);background:var(--card);width:auto;margin:var(--s5) 0 0}
+.stats div, .nums div{padding:var(--s4) var(--s3);border-right:var(--bd) solid var(--line)}
+.stats div:last-child, .nums div:last-child{border-right:0}
+.stats b, .nums b{display:block;font-size:clamp(24px,3.2vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.stats span, .nums span{display:block;margin-top:8px;font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* 卡片网格统一 */
+.grid, .pickgrid, .libgrid, .tiles, .expgrid{
+  display:grid !important;gap:0 !important;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr)) !important;
+  border-left:var(--bd) solid var(--line);border-top:var(--bd) solid var(--line);
+}
+.card, .pick, .libcard, .tile, .exp{
+  border-right:var(--bd) solid var(--line) !important;border-bottom:var(--bd) solid var(--line) !important;
+  border-top:0 !important;border-left:0 !important;background:var(--card) !important;
+  padding:var(--s4) !important;min-height:150px;
+}
+.card .n, .pick .n, .tile b, .exp b{font-size:var(--t-md) !important;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.card .m, .pick .r, .tile span, .exp span{font-size:var(--t-sm) !important;color:var(--muted);margin-top:6px;line-height:1.5}
+
+/* 表格/列表统一 */
+.rows{border-left:var(--bd) solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 110px 110px 110px 140px;border-bottom:var(--bd) solid var(--line);background:var(--card)}
+.row .cell{padding:var(--s3) var(--s4);border-right:var(--bd) solid var(--line)}
+.row .cell:last-child{border-right:0}
+.vname{font-size:var(--t-md) !important;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.num b{font-size:19px !important;font-weight:800;font-variant-numeric:tabular-nums}
+.num span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* 按钮统一 */
+button, .btn{font-family:inherit}
+.btn, .search button, .ask-r button, .cta a, .brief{
+  background:var(--hi) !important;color:#fff !important;border:0 !important;
+  font-weight:800 !important;font-size:12.5px !important;letter-spacing:.06em !important;
+  padding:12px 18px !important;text-decoration:none;
+}
+
+/* 分区标题统一 */
+.sec-h, .libs-top, .rtop{border-top:var(--bd) solid var(--line);padding-top:var(--s4);margin-top:var(--s6);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.sec-h h2, .libs-top h2, .rtop h2{font-size:var(--t-lg) !important;font-weight:800;letter-spacing:-.03em;margin:0}
+
+/* 弹层统一 */
+.modal{background:var(--card);border:var(--bd) solid var(--line);padding:var(--s5);max-width:560px;width:100%}
+.modal h3{font-size:var(--t-xl);font-weight:800;letter-spacing:-.03em;margin:0 0 10px}
+
+/* 移动端统一 */
+@media(max-width:900px){
+  .stats, .nums{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(2), .nums div:nth-child(2){border-right:0}
+  .stats div:nth-child(-n+2), .nums div:nth-child(-n+2){border-bottom:var(--bd) solid var(--line)}
+  .grid, .pickgrid, .libgrid, .tiles, .expgrid{grid-template-columns:1fr 1fr !important}
+  .row{grid-template-columns:1fr 90px 90px}
+  .row .c-lock, .row .c-area{display:none}
+}
+@media(max-width:600px){
+  .grid, .pickgrid, .libgrid, .tiles, .expgrid{grid-template-columns:1fr !important}
+  .pagehead{padding:var(--s5) 0 var(--s3)}
+  .secnav{display:none}
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Venue · EVENTTHING Venues</title>
+<link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/ui.css"><link rel="stylesheet" href="assets/app.css">
+</head><body>
+<div id="hdr"></div>
+<main class="wrap">
+  <p style="margin:18px 0 14px"><a href="javascript:history.back()" style="font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800">← Back to search</a></p>
+  <div class="detail" id="detail"><div class="muted">Loading…</div></div>
+  <div id="similar"></div>
+  <div class="cta" style="margin-top:26px">
+    <b>Want rates and availability for this venue?</b>
+    <span>Send the brief — we connect you to the venue.</span>
+    <a class="btn" href="https://www.onsiteclub.com/venue-inquiry" target="_blank">Send brief →</a>
+  </div>
+</main>
+<footer><div class="wrap">
+  <div>Data from the ONSITECLUB public venue library (CC BY 4.0) · English UI; names keep original language</div>
+  <div>EVENTTHING</div>
+</div></footer>
+<script src="assets/app.js?v=20261130d"></script>
+<script>
+$('#hdr').innerHTML=head();
+loadAll().then(({D})=>{
+  const i=+new URLSearchParams(location.search).get('i');
+  const x=D[i];
+  if(!x){$('#detail').innerHTML='<div class="muted">Venue not found.</div>';return;}
+  const rows=[
+    ['City',x.citye||x.city||'—'],
+    ['Type',catLabel(x)],
+    ['Halls',x.halls?String(x.halls):'—'],
+    ['Capacity',x.cap?x.cap.toLocaleString()+' pax':'—'],
+    ['Area',x.area?x.area.toLocaleString()+' sqm':'—'],
+    ['Cases',x.cc?String(x.cc):'—'],
+    ['Brand',x.brand||'—'],
+    ['Category',x.sub||x.c1||'—']
+  ];
+  document.title=(x.ne||x.n)+' · EVENTTHING Venues';
+  const L=catLabel(x);
+  const sim=D.map((y,j)=>({y,j})).filter(o=>o.j!==i && cityKeyOf(o.y)===cityKeyOf(x) && catLabel(o.y)===L)
+    .sort((a,b)=>(b.y.cc||0)-(a.y.cc||0)).slice(0,3);
+  if(sim.length){
+    $('#similar').innerHTML='<div class="sec-h"><span class="k">SIMILAR</span><h2>Same city, same type</h2></div>'
+      +'<div class="simgrid">'+sim.map(o=>'<a href="detail.html?i='+o.j+'"><b>'+(o.y.ne||o.y.n)+'</b><div class="m">'+(o.y.citye||o.y.city)+' · '+catLabel(o.y)+'</div><div class="c">'+(o.y.cc||0)+' case'+((o.y.cc||0)===1?'':'s')+' →</div></a>').join('')+'</div>';
+  }
+  $('#detail').innerHTML='<h2>'+(x.ne||x.n)+'</h2>'
+    +(x.ne&&x.n!==x.ne?'<div class="zh">'+x.n+'</div>':'')
+    +'<div class="kv">'+rows.map(([k,v])=>'<div><div class="k">'+k+'</div><div class="v">'+v+'</div></div>').join('')+'</div>';
+});
+</script>
+</body></html>
