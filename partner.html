@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Venue partnership · Submit your venue | VENUE INDEX</title>
+<link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/ui.css">
+<style>
+.pform{max-width:760px;margin:0 auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.fld{margin:18px 0}
+.fld label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:6px}
+.fld input[type=text],.fld input[type=tel],.fld input[type=email],.fld select,.fld textarea{
+  width:100%;padding:12px 14px;border:2px solid var(--line);background:var(--card);font:15px/1.5 inherit;color:var(--ink)}
+.fld textarea{min-height:120px;resize:vertical}
+.fld .hint{font-size:12px;color:var(--muted);margin-top:6px}
+.name-row{display:grid;grid-template-columns:1fr 120px;gap:10px}
+.drop{border:2px dashed var(--soft);background:var(--card);padding:18px;text-align:center;font-size:13px;color:var(--muted);cursor:pointer}
+.drop.on{border-color:var(--ink);color:var(--ink)}
+.files{margin-top:8px;font-size:12.5px;color:var(--ink)}
+.files div{padding:4px 0;border-bottom:1px solid var(--soft)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs img{width:84px;height:64px;object-fit:cover;border:2px solid var(--line)}
+.submit{margin-top:26px;width:100%;padding:16px;border:0;background:var(--ink);color:var(--paper);font:800 14px/1 inherit;letter-spacing:.06em;cursor:pointer}
+.submit:hover{background:var(--blue)}
+.note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6}
+.ok{border:2px solid var(--line);background:var(--card);padding:32px;text-align:center}
+.ok h2{margin:0 0 8px}
+</style>
+</head><body>
+<header><div class="wrap bar">
+  <a class="logo" href="index.html"><span>VENUE INDEX</span><span class="en">ONSITECLUB</span></a>
+  <div class="spacer"></div>
+  <nav class="secnav"><a href="picks.html">Picks</a><a href="search.html">Search</a><a href="expand.html">Expanding</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="pagehead">
+    <div class="kicker">PARTNER · VENUE PARTNERSHIP</div>
+    <h1>Put your venue into the index</h1>
+    <p>Once verified, it goes into the matching library. We present your venue and your information; users send their brief to us.</p>
+  </section>
+
+  <div class="note-box">
+    <h2>Partner submissions open soon</h2>
+    <p>We are preparing the partner intake form. Until it opens, the Expanding page lists the eight venue types we are building.</p>
+    <p style="margin-top:14px"><a href="expand.html" style="color:inherit">← Back to Expanding</a></p>
+  </div>
+
+  <div class="ok" id="ok" style="display:none">
+    <h2>Received — thank you</h2>
+    <p>We usually review within 1–2 business days and will let you know once it is in the matching library.</p>
+    <p style="margin-top:14px"><a href="expand.html" style="color:inherit">← Back to Expanding</a></p>
+  </div>
+</main>
+<footer><div class="wrap">
+  <div>Venue information is provided by partners and reviewed before publishing · Data from ONSITECLUB public venue library (CC BY 4.0)</div>
+  <div>ONSITECLUB</div>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const API = (location.hostname==='127.0.0.1'||location.hostname==='localhost')
+  ? 'http://127.0.0.1:8792/submit' : 'https://www.onsiteclub.com/venue-partner';
+function showFiles(input, listEl, thumbsEl){
+  const fs=[...input.files]; listEl.innerHTML=fs.map(f=>`<div>${f.name} · ${(f.size/1024/1024).toFixed(1)}MB</div>`).join('');
+  if(thumbsEl){ thumbsEl.innerHTML=''; fs.filter(f=>f.type.startsWith('image/')).slice(0,8).forEach(f=>{
+    const img=document.createElement('img'); img.src=URL.createObjectURL(f); thumbsEl.appendChild(img); }); }
+  input.closest('.fld').querySelector('.drop')?.classList.add('on');
+}
+if($('#fi')) $('#fi').onchange=e=>showFiles(e.target,$('#fi-list'),$('#fi-thumbs'));
+if($('#fd')) $('#fd').onchange=e=>showFiles(e.target,$('#fd-list'),null);
+if($('#pf')) $('#pf').onsubmit=async e=>{
+  e.preventDefault();
+  const f=e.target;
+  if(!f.venue_name.value.trim()||!f.contact_name.value.trim()||!f.phone.value.trim()){
+    alert('Venue name, contact name and phone are required'); return; }
+  const btn=f.querySelector('.submit'); btn.disabled=true; btn.textContent='Submitting…';
+  try{
+    const fd=new FormData();
+    for(const [k,v] of new FormData(f).entries()){ if(v instanceof File){ if(v.size) fd.append(k,v); } else fd.append(k,v); }
+    const r=await fetch(API,{method:'POST',body:fd});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    f.style.display='none'; $('#ok').style.display='block'; window.scrollTo({top:0,behavior:'smooth'});
+  }catch(err){
+    alert('Submit failed: '+err.message+'\n(local preview needs the upload service on port 8792)');
+    btn.disabled=false; btn.textContent='Submit venue';
+  }
+};
+</script>
+</body></html>

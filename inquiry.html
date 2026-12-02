@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tell me — I'll find it. | VENUE INDEX</title>
+<link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/ui.css">
+<style>
+.pform{max-width:760px;margin:0 auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.fld{margin:18px 0}
+.fld label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:6px}
+.fld input[type=text],.fld input[type=tel],.fld input[type=email],.fld select,.fld textarea{
+  width:100%;padding:12px 14px;border:2px solid var(--line);background:var(--card);font:15px/1.5 inherit;color:var(--ink)}
+.fld textarea{min-height:150px;resize:vertical}
+.fld input::placeholder,.fld textarea::placeholder{color:#b3afa6}
+.fld .hint{font-size:12px;color:var(--muted);margin-top:6px}
+.name-row{display:grid;grid-template-columns:1fr 120px;gap:10px}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radios label{display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--card);padding:10px 16px;font:800 13px/1 inherit;color:var(--ink);cursor:pointer;margin:0;text-transform:none;letter-spacing:0}
+.radios input{accent-color:#0c0c0c;margin:0}
+.radios label:has(input:checked){background:var(--ink);color:var(--paper)}
+.submit{margin-top:26px;width:100%;padding:16px;border:0;background:var(--ink);color:var(--paper);font:800 14px/1 inherit;letter-spacing:.06em;cursor:pointer}
+.submit:hover{background:var(--blue)}
+.note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6}
+.ok{border:2px solid var(--line);background:var(--card);padding:32px;text-align:center}
+</style>
+</head><body>
+<header><div class="wrap bar">
+  <a class="logo" href="index.html"><span>VENUE INDEX</span><span class="en">ONSITECLUB</span></a>
+  <div class="spacer"></div>
+  <nav class="secnav"><a href="picks.html">Picks</a><a href="search.html">Search</a><a href="expand.html">Expanding</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="pagehead">
+    <div class="kicker">BRIEF · VENUE REQUIREMENT</div>
+    <h1>Tell me — I'll find it.</h1>
+    <p>One paragraph is enough. We shortlist venues, check availability and come back with 2–3 options. Rates are subject to the venue's formal quote.</p>
+  </section>
+
+  <form class="pform" id="pf" novalidate>
+    <div class="fld">
+      <label>Brief *</label>
+      <textarea name="desc" required placeholder="A 300-person conference / wedding / corporate dinner in a city, ideally near a CBD / landmark / special space / high-speed rail station, to be delivered within one month, budget around RMB 8,000."></textarea>
+      <div class="hint">People, city, event type, timing, surroundings, budget — whatever you know.</div>
+    </div>
+    <div class="row">
+      <div class="fld">
+        <label>Contact name *</label>
+        <div class="name-row">
+          <input type="text" name="contact_name" required placeholder="Full name">
+          <select name="contact_title"><option>Mr</option><option>Ms</option><option>Mrs</option></select>
+        </div>
+      </div>
+      <div class="fld"><label>Phone *</label><input type="tel" name="phone" required placeholder="Mobile"></div>
+    </div>
+    <div class="row">
+      <div class="fld"><label>WeChat</label><input type="text" name="wechat" placeholder="WeChat ID"></div>
+      <div class="fld"><label>Email</label><input type="email" name="email" placeholder="name@company.com"></div>
+    </div>
+    <div class="fld">
+      <label>Project nature</label>
+      <div class="radios">
+        <label><input type="radio" name="nature" value="私人"> Private</label>
+        <label><input type="radio" name="nature" value="对公"> Corporate</label>
+        <label><input type="radio" name="nature" value="说不清楚"> Not sure yet</label>
+      </div>
+    </div>
+    <div class="row">
+      <div class="fld"><label>City (optional)</label><input type="text" name="city" placeholder="Shanghai"></div>
+      <div class="fld"><label>Expected attendance (optional)</label><input type="text" name="people" inputmode="numeric" placeholder="300"></div>
+    </div>
+    <div class="fld">
+      <label>Preferences (optional)</label>
+      <textarea name="prefer" style="min-height:90px" placeholder="Prefer a business hotel; preferably in the city centre."></textarea>
+    </div>
+    <button class="submit" type="submit">Send brief</button>
+    <p class="note">By submitting you agree that we may contact venues for this brief. Your contact details are not published. We usually reply within one business day.</p>
+  </form>
+
+  <div class="ok" id="ok" style="display:none">
+    <h2>Brief received</h2>
+    <p>We will contact you, usually within one business day, with shortlisted venues and availability.</p>
+    <p style="margin-top:14px"><a href="index.html" style="color:inherit">← Back home</a></p>
+  </div>
+</main>
+<footer><div class="wrap">
+  <div>ONSITECLUB connects you to the venue · Your contact details are not published</div>
+  <div>ONSITECLUB</div>
+</div></footer>
+<script>
+const $=s=>document.querySelector(s);
+const API='https://www.onsiteclub.com/venue-inquiry';
+$('#pf').onsubmit=async e=>{
+  e.preventDefault();
+  const f=e.target;
+  if(!f.desc.value.trim()||!f.contact_name.value.trim()||!f.phone.value.trim()){alert('Brief, contact name and phone are required');return;}
+  const btn=f.querySelector('.submit'); btn.disabled=true; btn.textContent='Sending…';
+  try{
+    const r=await fetch(API,{method:'POST',body:new FormData(f)});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    f.style.display='none'; $('#ok').style.display='block'; window.scrollTo({top:0,behavior:'smooth'});
+  }catch(err){alert('Failed: '+err.message);btn.disabled=false;btn.textContent='Send brief';}
+};
+</script>
+</body></html>

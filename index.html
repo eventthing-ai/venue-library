@@ -1,108 +1,48 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EVENTTHING · Venues — Asia hotels and China venues, open data</title>
-<link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/ui.css"><link rel="stylesheet" href="assets/app.css">
+<title>VENUE INDEX · China venues and Asia hotels, open sourced</title>
+<link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/ui.css">
+<style>.logo .en{letter-spacing:.18em}@media(max-width:900px){.expgrid{grid-template-columns:1fr 1fr !important}}@media(max-width:600px){.expgrid{grid-template-columns:1fr !important}}</style>
 </head><body>
-<div id="hdr"></div>
+<header><div class="wrap bar">
+  <a class="logo" href="index.html"><span>VENUE INDEX</span><span class="en">ONSITECLUB</span></a>
+  <div class="spacer"></div>
+  <nav class="secnav"><a href="picks.html">Picks</a><a href="search.html">Search</a><a href="expand.html">Expanding</a></nav>
+</div></header>
+
 <main class="wrap">
   <section class="pagehead">
-    <div class="kicker" id="kicker">LOADING…</div>
-    <h1>The venue,<br><em>checked before you ask the price.</em></h1>
-    <p>Asia's hotels come first, then China's venues — one open directory. Inside: Asia hotel &amp; conference spaces, China's commercial venues, exhibition centres and halls, and the venue types you only find in China — landmark venues, arts venues, sports venues, retail and pop-up spaces, racing circuits. Ask a question — a city, a type, a brand, a name — and the directory answers.</p>
+    <div class="kicker">7,250 RECORDS · FOUR DATASETS · OPEN DATA</div>
+    <h1>Everything about the venue,<br><em>checked before you ask the price.</em></h1>
+    <p>China venues and Asia hotels, open sourced. For companies and individuals alike — how many halls, how big, how many people. Know the facts before you negotiate.</p>
   </section>
 
-  <form class="searchbar" action="search.html" method="get" style="margin-top:6px">
-    <input name="q" placeholder="Ask in English — e.g. I want a conference venue for 500 people in Shanghai">
-    <button type="submit">Search</button>
-  </form>
-  <p class="muted" style="font-size:12px;margin:10px 0 0">
-    Or browse: <a href="search.html?type=Hotel%20%26%20Conference">Hotel &amp; Conference</a> ·
-    <a href="search.html?type=Commercial%20Venue">Commercial Venue</a> ·
-    <a href="search.html?type=Exhibition%20Centre">Exhibition Centre</a> ·
-    <a href="search.html?type=Exhibition%20Hall">Exhibition Hall</a> ·
-    <a href="search.html?type=Special%20Venue">Special Venue</a>
-  </p>
-
-  <div class="stats" style="margin-top:28px">
-    <div><b id="s1">—</b><span>records</span></div>
-    <div><b id="s2">—</b><span>cities</span></div>
-    <div><b id="s3">—</b><span>with halls</span></div>
-    <div><b id="s4">—</b><span>with capacity</span></div>
+  <div class="stats">
+    <div><b>7,250</b><span>records</span></div>
+    <div><b>761</b><span>Cities</span></div>
+    <div><b>10,862</b><span>hall records</span></div>
+    <div><b>1,005</b><span>Venues with hall data</span></div>
   </div>
-  <p class="muted" style="font-size:12px;line-height:1.7;margin:10px 0 0" id="scope"></p>
+  <p style="font-size:12px;color:var(--muted);line-height:1.75;margin:10px 0 0">7,250 records across four datasets — 3,038 hotels + 3,549 venues + 104 exhibition centres + 559 batch-3 venues. 6,146 distinct hotels and venues; 6,566 unique names by name-dedupe. Scope: China venues + Asia hotels. English UI; venue and case names stay in the original language where no English name is held. Hall counts (10,862 records / 1,005 venues with hall data) come from the ONSITECLUB API; the public CSV carries the two display samples, not the full hall table.</p>
 
-  <div class="sec-h" id="inside"><span class="k">01 / WHAT'S INSIDE</span><h2>Every kind of space</h2></div>
-  <div class="typegrid" id="types"></div>
+  <div class="sec-h"><span class="k">THREE THINGS</span><h2>Three things you can do</h2></div>
+  <div class="grid three">
+    <a class="card fcard" href="picks.html"><div class="k">01</div><div class="n">Picks</div>
+      <div class="m">Pick a city, see the venues worth seeing there — ranked by the commercial events they have hosted, not by star rating.</div><div class="go">Enter →</div></a>
+    <a class="card fcard" href="search.html"><div class="k">02</div><div class="n">Search</div>
+      <div class="m">Describe the brief: how many people, which city, what kind of event. Hotels, malls, museums, exhibition centres, sports venues.</div><div class="go">Enter →</div></a>
+    <a class="card fcard" href="expand.html"><div class="k">03</div><div class="n">Expanding</div>
+      <div class="m">Test tracks, camps, converted factories, black-box theatres — the venue types we are adding next.</div><div class="go">Enter →</div></a>
+  </div>
 
-  <div class="sec-h" id="picks"><span class="k">02 / PICKS</span><h2>City picks</h2><span class="muted" style="font-size:11.5px;margin-left:auto">Ranked by the commercial events each venue has hosted</span></div>
-  <div class="chips" id="pickchips"></div>
-  <div class="pickgrid grid" id="pickgrid"></div>
-
-  <div class="sec-h" id="libraries"><span class="k">03 / LIBRARIES</span><h2>Specialised libraries</h2><span class="muted" style="font-size:11.5px;margin-left:auto">Same data, different filters</span></div>
-  <div class="libgrid grid" id="libs"></div>
-
-  <div class="cta" id="brief">
+  <div class="cta">
     <b>Found the right venue? Send us the brief.</b>
-    <span>We connect you to the venue — rates, material and availability.</span>
+    <span>We connect you to the venue — better rates, material and availability.</span>
     <a class="btn" href="https://www.onsiteclub.com/venue-inquiry" target="_blank">Send brief →</a>
   </div>
 </main>
 <footer><div class="wrap">
-  <div>Data from the ONSITECLUB public venue library (CC BY 4.0) · English UI; names keep original language</div>
-  <div>EVENTTHING</div>
+  <div>Data from the ONSITECLUB public venue library (CC BY 4.0) · We only talk about venues</div>
+  <div>ONSITECLUB</div>
 </div></footer>
-
-<script src="assets/app.js"></script>
-<script>
-$('#hdr').innerHTML=head();
-loadAll().then(({D,P,C})=>{boot(D,P,C);});
-
-function boot(D,P,C){
-  const cities=new Set(D.map(x=>cityKeyOf(x)).filter(Boolean));
-  $('#s1').textContent=D.length.toLocaleString();
-  $('#s2').textContent=cities.size.toLocaleString();
-  $('#s3').textContent=D.filter(x=>x.halls>0).length.toLocaleString();
-  $('#s4').textContent=D.filter(x=>x.cap>0).length.toLocaleString();
-  $('#kicker').textContent='ASIA HOTELS + CHINA VENUES · '+D.length.toLocaleString()+' RECORDS · '+cities.size+' CITIES';
-  $('#scope').textContent='Asia hotels first, then China venues — including venue types specific to China. English UI; venue and case names stay in the original language where no English name is held.';
-  drawTypes(D); drawPicks(P); drawLibs(C);
-}
-function drawTypes(D){
-  const counts={}; D.forEach(x=>{const l=catLabel(x); counts[l]=(counts[l]||0)+1;});
-  const box=$('#types'); box.innerHTML='';
-  Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).forEach(l=>{
-    const a=el('a'); a.href='search.html?type='+encodeURIComponent(l);
-    a.appendChild(el('div','n','TYPE'));
-    a.appendChild(el('b',null,l));
-    a.appendChild(el('div','c',counts[l].toLocaleString()+' venues →'));
-    box.appendChild(a);
-  });
-}
-function drawPicks(P){
-  const box=$('#pickchips'); box.innerHTML='';
-  const cities=Object.keys(P).filter(k=>!k.startsWith('_'));
-  cities.forEach((c,i)=>{const b=el('button',i===0?'on':'',cityEn(c)); b.onclick=()=>{[...box.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');fillPicks(P,c);}; box.appendChild(b);});
-  fillPicks(P,cities[0]);
-}
-function fillPicks(P,zh){
-  const grid=$('#pickgrid'); grid.innerHTML='';
-  (P[zh]||[]).slice(0,8).forEach(x=>{
-    const d=el('div','pick');
-    d.appendChild(el('b',null,x.hotel_en||x.hotel));
-    d.appendChild(el('div','r',x.example||''));
-    d.appendChild(el('div','c',(x.cases||0)+' case'+(x.cases===1?'':'s')));
-    grid.appendChild(d);
-  });
-}
-function drawLibs(C){
-  const box=$('#libs'); box.innerHTML='';
-  (C||[]).slice(0,8).forEach(c=>{
-    const d=el('div','card');
-    d.appendChild(el('div','k',(c.count||0)+' VENUES'));
-    d.appendChild(el('div','n',c.en||c.zh));
-    d.appendChild(el('div','m',c.rule_en||c.rule_zh||''));
-    box.appendChild(d);
-  });
-}
-</script>
 </body></html>

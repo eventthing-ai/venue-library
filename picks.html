@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Picks · VENUE INDEX</title>
+<link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/ui.css">
+<style>.logo .en{letter-spacing:.18em}@media(max-width:900px){.expgrid{grid-template-columns:1fr 1fr !important}}@media(max-width:600px){.expgrid{grid-template-columns:1fr !important}}</style>
+</head><body>
+<header><div class="wrap bar">
+  <a class="logo" href="index.html"><span>VENUE INDEX</span><span class="en">ONSITECLUB</span></a>
+  <div class="spacer"></div>
+  <nav class="secnav"><a href="picks.html">Picks</a><a href="search.html">Search</a><a href="expand.html">Expanding</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="pagehead">
+    <div class="kicker">01 / RECOMMENDED</div>
+    <h1>Picks</h1>
+    <p>Pick a city first, then look at the venues worth seeing. Ranked by commercial events hosted, not by star rating.</p>
+  </section>
+  <div class="citypick" id="citypick"></div>
+  <div class="grid three" id="pickgrid"></div>
+</main>
+
+<div class="mask" id="vmask"><div class="modal">
+  <div class="k">VENUE</div>
+  <h3 id="vh" style="font-size:24px;font-weight:800;margin:6px 0 10px"></h3>
+  <div id="vbody"></div>
+  <div style="display:flex;gap:10px;margin-top:16px">
+    <button class="lock" id="vclose" style="flex:1;padding:12px">Close</button>
+    <button class="btn" id="vgo" style="flex:1;padding:12px;border:0;background:var(--hi);color:#fff;font-weight:800;cursor:pointer">Send brief</button>
+  </div>
+</div></div>
+<footer><div class="wrap">
+  <div>Data from the ONSITECLUB public venue library (CC BY 4.0) · We only talk about venues</div>
+  <div>ONSITECLUB</div>
+</div></footer>
+
+<script>const $=s=>document.querySelector(s);
+let PICKS=null, city='全部';
+const CITIES=[['全部','All'],['北京','Beijing'],['上海','Shanghai'],['广州','Guangzhou'],['深圳','Shenzhen'],['成都','Chengdu'],['武汉','Wuhan']];
+fetch('https://www.onsiteclub.com/venue-data/picks.json').then(r=>r.json()).then(d=>{PICKS=d;drawCities();draw();});
+function drawCities(){
+  $('#citypick').innerHTML=CITIES.map(([c,en])=>`<button data-c="${c}" class="${city===c?'on':''}">${en}</button>`).join('');
+  $('#citypick').querySelectorAll('button').forEach(b=>b.onclick=()=>{city=b.dataset.c;drawCities();draw();});
+}
+function draw(){
+  const isAll=city==='全部';
+  const list=(isAll?PICKS['_default']:PICKS[city]||[]).slice(0,isAll?12:8);
+  const nm=((CITIES.find(c=>c[0]===city)||[])[1]||city)+' venues';
+  const moreHref='search.html?city='+encodeURIComponent(city);
+  $('#pickgrid').innerHTML=list.map((x,i)=>`<div class="card" data-i="${i}" style="cursor:pointer">
+    <div class="k">${x.city_en||x.city} · ${x.cat_en||x.cat}</div>
+    <div class="n" style="margin-top:6px">${x.hotel_en||x.hotel}</div>
+    <div class="m">${x.cases?x.cases+' commercial events':'Listed'}${x.area?' · '+x.area.toLocaleString()+' sqm':''}${x.capacity?' · '+x.capacity.toLocaleString()+' people':''}</div>
+    ${x.example?`<div class="vcase">Case: ${x.example}</div>`:''}
+  </div>`).join('') + (isAll?'':`<a class="card" href="${moreHref}" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:center;background:#111;color:#fff">
+    <div class="k" style="color:#aaa">MORE</div>
+    <div class="n" style="margin-top:6px">More →</div>
+    <div class="m" style="color:#bbb">See ${nm}</div>
+  </a>`);
+  $('#pickgrid').querySelectorAll('.card[data-i]').forEach(el=>el.onclick=()=>open(list[+el.dataset.i]));
+}
+function open(x){
+  $('#vh').textContent=x.hotel_en||x.hotel;
+  $('#vbody').innerHTML=`<div class="vgrid">
+    <div><span>City</span><b>${x.city_en||x.city||'Not disclosed'}</b></div>
+    <div><span>Type</span><b>${x.cat_en||x.cat||'Not disclosed'}</b></div>
+    <div><span>Halls</span><b>${x.halls||'Not disclosed'}</b></div>
+    <div><span>Hall area (m²)</span><b>${x.area?x.area.toLocaleString()+' sqm':'Not disclosed'}</b></div>
+    <div><span>Capacity</span><b>${x.capacity?x.capacity.toLocaleString()+' people':'Not disclosed'}</b></div>
+    <div><span>L × W × H</span><b>Not disclosed by venue</b></div>
+  </div>
+  <div class="vimg">Venue gallery: in progress<span>Each venue will carry a set of on-site photos, aligned with our case library</span></div>
+  ${x.example?`<div class="vcases"><b style="display:block;font-size:11px;letter-spacing:.14em;color:var(--muted);margin-bottom:4px">RELATED CASES</b><div>· ${x.example}</div></div>`:''}`;
+  $('#vmask').classList.add('on');
+}
+$('#vclose').onclick=()=>$('#vmask').classList.remove('on');
+$('#vmask').onclick=e=>{if(e.target===$('#vmask'))$('#vmask').classList.remove('on');};
+const INQUIRY=(location.hostname==='127.0.0.1'||location.hostname==='localhost')?'inquiry.html':'https://www.onsiteclub.com/venue-inquiry';
+$('#vgo').onclick=()=>window.open(INQUIRY,'_blank');
+</script></body></html>

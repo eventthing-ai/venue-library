@@ -1,199 +1,137 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Search · EVENTTHING Venues</title>
-<link rel="canonical" href="https://eventthing.ai/venue/">
-<link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/ui.css"><link rel="stylesheet" href="assets/app.css">
+<title>Search · VENUE INDEX</title>
+<link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/ui.css">
+<style>.logo .en{letter-spacing:.18em}@media(max-width:900px){.expgrid{grid-template-columns:1fr 1fr !important}}@media(max-width:600px){.expgrid{grid-template-columns:1fr !important}}</style>
 </head><body>
-<div id="hdr"></div>
+<header><div class="wrap bar">
+  <a class="logo" href="index.html"><span>VENUE INDEX</span><span class="en">ONSITECLUB</span></a>
+  <div class="spacer"></div>
+  <nav class="secnav"><a href="picks.html">Picks</a><a href="search.html">Search</a><a href="expand.html">Expanding</a></nav>
+</div></header>
+
 <main class="wrap">
-  <section class="pagehead" style="padding-bottom:18px">
-    <div class="kicker">SEARCH · 7,250 RECORDS · ASIA HOTELS + CHINA VENUES</div>
-    <h1>Venue Index<br><em>Ask for a venue</em></h1>
+  <section class="pagehead">
+    <div class="kicker">02 / SEARCH</div>
+    <h1>Search</h1>
+    <p>Describe the brief in one line: how many people, which city, what kind of event. Or browse by specialised library, city, brand or type.</p>
   </section>
 
-  <div class="searchbar">
-    <input id="q" placeholder="e.g. I want a conference venue for 500 people in Shanghai">
-    <button id="go">Search</button>
-  </div>
-  <div class="chips" id="citychips"></div>
-  <div class="chips" id="catchips" style="border-top:0"></div>
-  <div class="tryline" id="hotq"></div>
-  <div class="tryline" id="recent" style="display:none"></div>
-  <div class="askbox">
-    <div class="col"><div class="k">City</div><div class="d">Shanghai · Beijing · Shenzhen · Guangzhou · Chengdu · Wuhan — <i>761 cities in all</i></div></div>
-    <div class="col"><div class="k">Type</div><div class="d">conference / hotel · commercial · exhibition hall · pop-up · arts · sports · retail · racing</div></div>
-    <div class="col"><div class="k">Capacity</div><div class="d">“for 500 people” · “300 guests” — <i>unknown kept, shown as —</i></div></div>
-    <div class="col"><div class="k">Area</div><div class="d">“over 1,000 sqm” · “2,000 sqm” — <i>unknown kept, shown as —</i></div></div>
-  </div>
-  <div class="scopebar" id="scopebar"></div>
-
-  <div class="hotsec" id="hotsec">
-    <div class="sec-h" style="margin-top:26px"><span class="k">HOT</span><h2>Recommended right now</h2><span class="muted" style="font-size:11.5px;margin-left:auto">Ranked by commercial events hosted</span></div>
-    <div class="hotgrid" id="hotgrid"></div>
+  <div class="stats" style="margin:0 0 22px">
+    <div><b id="s1">—</b><span>Records</span></div>
+    <div><b id="s2">—</b><span>Cities</span></div>
+    <div><b id="s3">—</b><span>With cases</span></div>
+    <div><b id="s4">—</b><span>With capacity</span></div>
   </div>
 
-  <div class="sec-h" style="margin-top:34px"><span class="k">RESULTS</span><h2 id="h2">All venues</h2><span class="muted" style="font-size:11.5px;margin-left:auto" id="rs"></span></div>
+  <div class="ask">
+    <div class="ask-k">Tell us what you are planning</div>
+    <div class="ask-r">
+      <textarea id="ask-in" placeholder="e.g. a 50-person team meeting in Beijing&#10;e.g. a wedding venue in Shanghai&#10;e.g. an annual gala for 500 people"></textarea>
+      <button id="ask-go">Find venues</button>
+    </div>
+    <div class="ask-t" id="ask-t">Plain language is fine: people, city, event type.</div>
+  </div>
+
+  <div class="sec-h" style="margin-top:0"><span class="k">LIBRARIES</span><h2>Specialised venue libraries</h2><span style="font-size:11.5px;color:var(--muted);margin-left:auto">Different projects, different libraries</span></div>
+  <div class="libgrid" id="libs"></div>
+  <div class="tiers" id="tiers" style="display:none"></div>
+
+  <div class="sec-h"><span class="k">RESULTS</span><h2 id="rt">All venues</h2><span style="font-size:11.5px;color:var(--muted);margin-left:auto" id="rs"></span></div>
+  <div class="citypick" id="citypick"></div>
   <div class="rows">
-    <div class="row head"><div class="cell">Venue</div><div class="cell">City</div><div class="cell">Type</div><div class="cell">Halls</div><div class="cell">Capacity</div><div class="cell">Cases</div></div>
+    <div class="row head"><div>Venue</div><div class="num">Halls</div><div class="num">Hall area (m²)</div><div class="num">Capacity</div><div>Contact</div></div>
     <div id="rows"></div>
   </div>
-  <div class="pager" id="pager"></div>
 </main>
+
+<div class="mask" id="mask"><div class="modal">
+  <div class="k">MEMBERS ONLY</div>
+  <h3 style="font-size:22px;font-weight:800;margin:6px 0 10px">Contact details: members only</h3>
+  <p style="font-size:14px;color:#3c3a35;margin:0 0 8px">Members get venue contacts, availability and rate benchmarks. Membership is being prepared and is not open for applications yet.</p>
+  <p style="font-size:14px;color:#3c3a35;margin:0">Send us the brief and we will connect you in the meantime.</p>
+  <div style="display:flex;gap:10px;margin-top:16px">
+    <button class="lock" id="mclose" style="flex:1;padding:12px">Close</button>
+    <button id="mgo" style="flex:1;padding:12px;border:0;background:var(--hi);color:#fff;font-weight:800;cursor:pointer">Send brief</button>
+  </div>
+</div></div>
 <footer><div class="wrap">
-  <div>Data from the ONSITECLUB public venue library (CC BY 4.0) · English UI; names keep original language</div>
-  <div>EVENTTHING</div>
+  <div>Data from the ONSITECLUB public venue library (CC BY 4.0) · We only talk about venues</div>
+  <div>ONSITECLUB</div>
 </div></footer>
 
-<script src="assets/app.js?v=20261130d"></script>
-<script>
-const PER=50;
-let D=[],P={},PQ=null,q='',city='',cat='',page=1,list=[],ignored=false;
-$('#hdr').innerHTML=head();
-
-loadAll().then(({D:d,P:pk})=>{D=d;P=pk;init();});
-
-function init(){
-  const u=new URLSearchParams(location.search);
-  q=u.get('q')||''; city=u.get('city')||''; cat=u.get('type')||''; page=Math.max(1,+u.get('page')||1);
-  $('#q').value=q; PQ=q?parseQ(q):null;
-  drawCityChips(); drawCatChips(); drawHotQ(); drawRecent(); drawScope(D); drawHot(); run();
-  $('#go').onclick=()=>{q=$('#q').value.trim();PQ=q?parseQ(q):null;page=1;run();};
-  $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){$('#go').click();}});
-  $('#q').addEventListener('input',e=>{window.__skipPush=true;q=e.target.value.trim();PQ=q?parseQ(q):null;page=1;run();window.__skipPush=false;});
+<script>const $=s=>document.querySelector(s);
+const NA='Not provided';
+const CITY=[['上海','Shanghai'],['北京','Beijing'],['深圳','Shenzhen'],['广州','Guangzhou'],['成都','Chengdu'],['杭州','Hangzhou'],['南京','Nanjing'],['武汉','Wuhan']];
+const CATEN={'酒店会议设施':'Hotel & conference','酒店':'Hotel','商业':'Commercial','retail':'Retail','popup':'Pop-up','会展中心':'Exhibition centre','会展':'Exhibition','arts':'Arts','艺术':'Art','sports':'Sports','体育':'Sports','特殊景点场地':'Special venue','racing':'Racing'};
+let D=[], COLS=[], col='', tier='', city='';
+Promise.all([fetch('https://www.onsiteclub.com/venue-data/data.json').then(r=>r.json()), fetch('https://www.onsiteclub.com/venue-data/collections.json').then(r=>r.json())]).then(([d,c])=>{D=d;COLS=c;boot();});
+function boot(){
+  $('#s1').textContent=D.length.toLocaleString();
+  $('#s2').textContent=new Set(D.map(x=>x.city).filter(Boolean)).size;
+  $('#s3').textContent=D.filter(x=>x.cc>0).length;
+  $('#s4').textContent=D.filter(x=>x.cap>0).length;
+  drawLibs(); drawCities(); render();
+  $('#ask-go').onclick=ask;
+  $('#ask-in').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))ask();});
+  $('#mclose').onclick=()=>$('#mask').classList.remove('on');
+  const INQUIRY=(location.hostname==='127.0.0.1'||location.hostname==='localhost')?'inquiry.html':'https://www.onsiteclub.com/venue-inquiry';
+  $('#mgo').onclick=()=>window.open(INQUIRY,'_blank');
+  $('#mask').onclick=e=>{if(e.target===$('#mask'))$('#mask').classList.remove('on');};
+  const c0=new URLSearchParams(location.search).get('city');
+  if(c0){city=c0;if(!CITY.some(x=>x[0]===c0))CITY.unshift([c0,c0]);drawCities();render();}
 }
-function drawCityChips(){
-  const box=$('#citychips'); box.innerHTML='';
-  const pool=cat?D.filter(x=>catLabel(x)===cat):D;
-  const counts={}; pool.forEach(x=>{const k=cityKeyOf(x); if(k)counts[k]=(counts[k]||0)+1;});
-  const top=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).slice(0,7);
-  const all=el('button',city===''?'on':''); all.innerHTML='All cities<span class="chip-count">'+pool.length.toLocaleString()+'</span>'; all.onclick=()=>{city='';page=1;refreshChips();run();}; box.appendChild(all);
-  top.forEach(zh=>{const b=el('button',city===zh?'on':''); b.innerHTML=cityEn(zh)+'<span class="chip-count">'+counts[zh].toLocaleString()+'</span>'; b.onclick=()=>{city=city===zh?'':zh;page=1;refreshChips();run();}; box.appendChild(b);});
+function drawLibs(){
+  $('#libs').innerHTML=COLS.map(c=>`<div class="libcard ${col===c.id?'on':''}" data-id="${c.id}">
+    <div class="n">${c.en}</div><div class="c">${c.count.toLocaleString()}</div><div class="r">${c.rule_en}</div></div>`).join('');
+  $('#libs').querySelectorAll('.libcard').forEach(el=>el.onclick=()=>{col=col===el.dataset.id?'':el.dataset.id;tier='';drawLibs();drawTiers();render();});
 }
-function drawCatChips(){
-  const box=$('#catchips'); box.innerHTML='';
-  const pool=city?D.filter(x=>cityKeyOf(x)===city):D;
-  const counts={}; pool.forEach(x=>{const l=catLabel(x); counts[l]=(counts[l]||0)+1;});
-  const cats=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
-  const all=el('button',cat===''?'on':''); all.innerHTML='All types<span class="chip-count">'+pool.length.toLocaleString()+'</span>'; all.onclick=()=>{cat='';page=1;refreshChips();run();}; box.appendChild(all);
-  cats.forEach(c=>{const b=el('button',cat===c?'on':''); b.innerHTML=c+'<span class="chip-count">'+counts[c].toLocaleString()+'</span>'; b.onclick=()=>{cat=cat===c?'':c;page=1;refreshChips();run();}; box.appendChild(b);});
+function drawTiers(){
+  const c=COLS.find(x=>x.id===col); const box=$('#tiers');
+  if(!c||!c.tiers){box.style.display='none';box.innerHTML='';return;}
+  box.style.display='flex'; if(!tier)tier=c.tiers[0].id;
+  box.innerHTML=c.tiers.map(t=>`<button data-t="${t.id}" class="${tier===t.id?'on':''}">${t.en} <span style="opacity:.5">${t.count}</span></button>`).join('');
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{tier=b.dataset.t;drawTiers();render();});
 }
-function drawHot(){
-  const box=$('#hotgrid'); box.innerHTML='';
-  const hot=(P['_default']||[]).slice(0,8);
-  hot.forEach((c,i)=>{
-    const idx=D.findIndex(x=>(x.n===c.hotel)||(x.ne&&c.hotel_en&&x.ne===c.hotel_en));
-    const d=el('div','hotcard');
-    d.innerHTML='<div class="rank">#'+(i+1)+' · '+(c.city_en||c.city||'')+'</div>'
-      +'<b>'+(c.hotel_en||c.hotel)+'</b>'
-      +'<div class="m">'+(c.example||'')+'</div>'
-      +'<div class="c">'+(c.cases||0)+' case'+(c.cases===1?'':'s')+' →</div>';
-    if(idx>=0) d.onclick=()=>{location.href='detail.html?i='+idx;};
-    box.appendChild(d);
-  });
-}
-function drawScope(D){
-  const cities=new Set(D.map(x=>cityKeyOf(x)).filter(Boolean)).size;
-  const halls=D.filter(x=>x.halls>0).length, caps=D.filter(x=>x.cap>0).length;
-  const hotels=D.filter(x=>catLabel(x)==='Hotel & Conference').length;
-  $('#scopebar').innerHTML='<span><b>'+D.length.toLocaleString()+'</b> venues</span><span><b>'+cities+'</b> cities</span>'
-   +'<span>hall data on <b>'+halls.toLocaleString()+'</b></span><span>capacity on <b>'+caps.toLocaleString()+'</b></span>'
-   +'<span><b>'+hotels.toLocaleString()+'</b> hotel &amp; conference</span><span>English UI · names keep original language</span>';
-}
-const HOTQ=[
- 'conference venue for 500 people in Shanghai',
- 'pop-up space in Shenzhen',
- 'exhibition hall in Guangzhou',
- 'hotel for 300 guests in Beijing',
- 'commercial venue over 2,000 sqm in Shanghai',
- 'arts venue in Chengdu'
-];
-function countFor(qs){const p=parseQ(qs);return D.filter(x=>baseMatch(x,p,'','')&&(!p.rest.length||p.rest.every(w=>(x.n+' '+(x.ne||'')+' '+(x.brand||'')).toLowerCase().includes(w)))).length;}
-function drawHotQ(){
-  const box=$('#hotq'); box.innerHTML=''; box.appendChild(el('b',null,'Popular'));
-  HOTQ.forEach(t=>{
-    const b=el('button'); b.innerHTML=t+'<span class="chip-count" style="color:#fff;opacity:.85">'+countFor(t).toLocaleString()+'</span>';
-    b.onclick=()=>{$('#q').value=t;q=t;city='';cat='';PQ=parseQ(t);page=1;refreshChips();run();};
-    box.appendChild(b);
-  });
-}
-function recentList(){try{return JSON.parse(localStorage.getItem('et_venue_recent')||'[]');}catch(e){return [];}}
-function pushRecent(){
-  if(!q&&!city&&!cat)return;
-  const item={q,city,cat};
-  const key=(q||'')+'|'+city+'|'+cat;
-  let arr=recentList().filter(x=>((x.q||'')+'|'+x.city+'|'+x.cat)!==key);
-  arr.unshift(item); arr=arr.slice(0,6);
-  localStorage.setItem('et_venue_recent',JSON.stringify(arr));
-  drawRecent();
-}
-function drawRecent(){
-  const arr=recentList(); const box=$('#recent');
-  if(!arr.length){box.style.display='none';box.innerHTML='';return;}
-  box.style.display='flex'; box.innerHTML='';
-  box.appendChild(el('b',null,'Recent'));
-  arr.forEach(it=>{
-    const label=it.q||[cityEn(it.city),it.cat].filter(Boolean).join(' · ');
-    const b=el('button'); b.textContent=label;
-    b.onclick=()=>{q=it.q||'';city=it.city||'';cat=it.cat||'';$('#q').value=q;PQ=q?parseQ(q):null;page=1;refreshChips();run();};
-    box.appendChild(b);
-  });
-  const c=el('button',null,'clear'); c.style.background='transparent';c.style.color='var(--muted)';c.style.border='0';
-  c.onclick=()=>{localStorage.removeItem('et_venue_recent');drawRecent();};
-  box.appendChild(c);
-}
-function refreshChips(){drawCityChips();drawCatChips();drawHotQ();}
-function run(){
-  list=D.map((x,i)=>({x,i})).filter(o=>{
-    if(!PQ && !city && !cat) return true;
-    if(!baseMatch(o.x,PQ||{},city,cat)) return false;
-    if(PQ&&PQ.rest.length){const s=(o.x.n+' '+(o.x.ne||'')+' '+(o.x.brand||'')+' '+(o.x.citye||'')+' '+(o.x.c1||'')).toLowerCase(); if(!PQ.rest.every(w=>s.includes(w))) return false;}
-    return true;
-  });
-  ignored=false;
-  if(PQ&&!list.length&&PQ.rest.length){
-    const p2={...PQ,rest:[]};
-    const alt=D.map((x,i)=>({x,i})).filter(o=>baseMatch(o.x,p2,city,cat));
-    if(alt.length){list=alt;ignored=true;}
-  }
-  render();
-  const hotsec=$('#hotsec'); if(hotsec) hotsec.style.display=(q||city||cat)?'none':'';
-  const u=new URLSearchParams();
-  if(q)u.set('q',q); if(city)u.set('city',city); if(cat)u.set('type',cat); if(page>1)u.set('page',page);
-  history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''));
-  if(!window.__skipPush){ pushRecent(); trackSearch({q:q,city:(city||(PQ&&PQ.cityKey)||''),type:cat,page:page,n:list.length}); }
+function drawCities(){
+  $('#citypick').innerHTML=[['','All'],...CITY].map(([c,en])=>`<button data-c="${c}" class="${(c===''&&!city)||city===c?'on':''}">${en}</button>`).join('');
+  $('#citypick').querySelectorAll('button').forEach(b=>b.onclick=()=>{city=b.dataset.c;drawCities();render();});
 }
 function render(){
-  const total=list.length, pages=Math.max(1,Math.ceil(total/PER));
-  if(page>pages)page=pages;
-  const start=(page-1)*PER, slice=list.slice(start,start+PER);
-  $('#h2').textContent = q? '“'+q+'”' : (city? cityEn(city)+' venues' : cat? cat : 'All venues');
-  let knownNote='';
-  if(PQ&&(PQ.areaMin||PQ.capMin)){
-    const kn=list.filter(o=>(!PQ.areaMin||o.x.area)&&(!PQ.capMin||o.x.cap)).length;
-    knownNote=' · '+kn.toLocaleString()+' with known '+(PQ.areaMin?'area':'capacity');
-  }
-  $('#rs').textContent='Showing '+(total?start+1:0).toLocaleString()+'–'+Math.min(start+PER,total).toLocaleString()+' of '+total.toLocaleString()
-    +(PQ&&(PQ.cityKey||PQ.catSel||PQ.areaMin||PQ.capMin)?' · '+pqDesc(PQ):'')
-    +knownNote
-    +(ignored?' · name keyword ignored':'');
-  const rows=$('#rows'); rows.innerHTML='';
-  slice.forEach(({x,i})=>{
-    const r=el('div','row link');
-    const c1=el('div','cell'); c1.appendChild(el('div','vname',x.ne||x.n)); if(x.ne&&x.n!==x.ne) c1.appendChild(el('div','muted',x.n));
-    r.appendChild(c1);
-    r.appendChild(el('div','cell',x.citye||x.city||'—'));
-    r.appendChild(el('div','cell',catLabel(x)));
-    r.appendChild(el('div','cell',x.halls?String(x.halls):'—'));
-    r.appendChild(el('div','cell',x.cap?x.cap.toLocaleString()+' pax':'—'));
-    r.appendChild(el('div','cell',x.cc?String(x.cc):'—'));
-    r.onclick=()=>{location.href='detail.html?i='+i;};
-    rows.appendChild(r);
-  });
-  if(!slice.length){const r=el('div','row'); r.appendChild(el('div','cell','No match — try another city, type or capacity')); rows.appendChild(r);}
-  const pg=$('#pager'); pg.innerHTML='';
-  const prev=el('button',null,'← Prev'); prev.disabled=page<=1; prev.onclick=()=>{page--;run();window.scrollTo({top:0,behavior:'smooth'});};
-  const next=el('button',null,'Next →'); next.disabled=page>=pages; next.onclick=()=>{page++;run();window.scrollTo({top:0,behavior:'smooth'});};
-  pg.appendChild(prev); pg.appendChild(el('span',null,'Page '+page+' / '+pages+' · '+PER+' per page')); pg.appendChild(next);
+  let items=[], lib=null; const c=COLS.find(x=>x.id===col);
+  if(c){ lib=c.tiers?((c.tiers.find(t=>t.id===tier)||c.tiers[0])):c; items=(lib.items||[]).slice(); }
+  else { items=D.map(x=>({hotel:x.n,hotel_en:x.ne,city:x.city,city_en:x.citye,cat:CATEN[x.cat]||x.cat,cases:x.cc||0,example:x.c1||'',area:x.area||0,capacity:x.cap||0,halls:x.halls||0})); }
+  if(city) items=items.filter(x=>String(x.city||'').includes(city));
+  items=items.slice().sort((a,b)=>(b.cases||0)-(a.cases||0)||(b.capacity||0)-(a.capacity||0));
+  $('#rt').textContent=col?(c.en):(city?((CITY.find(x=>x[0]===city)||[])[1]||city)+' · all venues':'All venues');
+  const total=city?items.length:(lib?(lib.count||items.length):items.length);
+  const shown=Math.min(30,items.length);
+  const cap=(lib&&!city)?items.length:shown;
+  $('#rs').textContent=(cap<total)?('Top '+cap+' of '+total.toLocaleString()):(total.toLocaleString()+' results');
+  $('#rows').innerHTML=items.slice(0,30).map(x=>`<div class="row">
+    <div class="cell"><div class="vname">${x.hotel_en||x.hotel}</div><div class="vmeta">${x.city_en||x.city||NA} · ${x.cat_en||CATEN[x.cat]||x.cat||''}</div>
+      ${x.example?`<div class="vcase">${x.cases} cases · ${x.example}</div>`:''}</div>
+    <div class="cell num"><b>${x.halls||NA}</b><span>halls</span></div>
+    <div class="cell num"><b>${x.area?x.area.toLocaleString():NA}</b><span>sqm</span></div>
+    <div class="cell num"><b>${x.capacity?x.capacity.toLocaleString():NA}</b><span>people</span></div>
+    <div class="cell"><button class="lock" data-lock="1">Members</button></div>
+  </div>`).join('')||`<div class="row"><div class="cell" style="grid-column:1/-1;color:var(--muted)">No match</div></div>`;
+  $('#rows').querySelectorAll('[data-lock]').forEach(b=>b.onclick=()=>$('#mask').classList.add('on'));
 }
-</script>
-</body></html>
+function ask(){
+  const t=($('#ask-in').value||'').trim(); if(!t) return;
+  const re=[[/wedding|marriage|婚/i,'wedding'],[/annual|gala|year-end|年会/i,'annual'],[/concert|festival|演唱会/i,'concert'],
+    [/launch|release|发布会/i,'launch'],[/expo|exhibition|roadshow|展会|巡展/i,'tour'],[/pop-?up|快闪/i,'popup'],
+    [/museum|art|美术馆|艺术/i,'art'],[/meeting|workshop|会议|培训/i,'meeting']];
+  let c=null; for(const [rx,id] of re){ if(rx.test(t)){c=id;break;} }
+  let ct=''; const tl=t.toLowerCase();
+  for(const [zh,en] of CITY){ if(t.includes(zh)||tl.includes(en.toLowerCase())){ct=zh;break;} }
+  const m=t.match(/(\d{2,5})\s*(people|persons|人)?/); const n=m&&m[2]?parseInt(m[1],10):0;
+  try{fetch('https://www.onsiteclub.com/venue-api/ask-log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:t})});}catch(e){}
+  col=c||''; city=ct;
+  if(c==='annual'&&n){tier=n<100?'t1':n<200?'t2':n<500?'t3':n<1000?'t4':'t5';}
+  drawLibs(); drawTiers(); drawCities(); render();
+  $('#ask-t').textContent='Searching: '+(c?(COLS.find(x=>x.id===c)||{}).en:'All venues')+(ct?' · '+((CITY.find(x=>x[0]===ct)||[])[1]||ct):'')+(n?' · '+n+' people':'');
+  document.querySelector('.sec-h').scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script></body></html>
