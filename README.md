@@ -16,7 +16,7 @@ Live site: **https://eventthing.ai/tool/venue/** · GitHub mirror: https://event
 
 | Home | Search | City picks |
 |:--:|:--:|:--:|
-| [![Venue library home](docs/images/venue-library-home.png)](https://eventthing-ai.github.io/venue-library/) | [![Venue search](docs/images/venue-library-search.png)](https://eventthing-ai.github.io/venue-library/search.html) | [![City picks](docs/images/venue-library-picks.png)](https://eventthing-ai.github.io/venue-library/) |
+| [![Venue library home](docs/images/venue-library-home.png)](https://eventthing.ai/tool/venue/) | [![Venue search](docs/images/venue-library-search.png)](https://eventthing.ai/tool/venue/search) | [![City picks](docs/images/venue-library-picks.png)](https://eventthing.ai/tool/venue/) |
 
 ---
 
