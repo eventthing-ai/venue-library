@@ -12,7 +12,7 @@ Built for multilingual teams and FMCG marketing — not a tech-product database.
 
 ## What it looks like
 
-Live site: **https://eventthing-ai.github.io/venue-library/**
+Live site: **https://eventthing.ai/tool/venue/** · GitHub mirror: https://eventthing-ai.github.io/venue-library/
 
 | Home | Search | City picks |
 |:--:|:--:|:--:|
