@@ -1,10 +1,10 @@
-# Field dictionary · public data release v1.0.1 (2026-10-29)
+# Field dictionary · public data release v1.0.2 (2026-12-28)
 
 Every column of every CSV in this repository, documented in English. Units are shown per column; the CSV itself stores numbers only.
 
 ## Files in this release
 
-Release `v1.0.1 (2026-10-29)` · encoding UTF-8 without BOM · LF line endings · one header row per file.
+Release `v1.0.2 (2026-12-28)` · encoding UTF-8 without BOM · LF line endings · one header row per file.
 
 | File | Rows | Columns | Primary key | Schema |
 |---|---|---|---|---|
@@ -57,13 +57,14 @@ Release `v1.0.1 (2026-10-29)` · encoding UTF-8 without BOM · LF line endings �
 | `retired_list` | venues.public.csv | Listed on the internal retired-venue list → `closed`. |
 | `not_verified` | venues.public.csv | No check performed → `unknown`. |
 | `no_source_link` | venues.public.csv | Previously marked open but no source link survived policy screening → downgraded to `unknown`. |
+| `public_2026_activity` | venues.public.csv | A 2026 public activity page or closure report (official, government, organiser or media) dated on or before `status_asof` → `open` or `closed`. Added in v1.0.2. |
 
 ### Status in this release
 
 | File | Rows | open | closed | renovating | under_construction | unknown |
 |---|---|---|---|---|---|---|
 | `hotels.public.csv` | 3,038 | 3,038 | 0 | 0 | 0 | 0 |
-| `venues.public.csv` | 3,549 | 559 | 2 | 0 | 0 | 2,988 |
+| `venues.public.csv` | 3,549 | 594 | 4 | 0 | 0 | 2,951 |
 | `sample-80-halls-20261027.csv` | 2,100 | 2,100 | 0 | 0 | 0 | 0 |
 | `sample-80-venues-20261027.csv` | 80 | — | — | — | — | — |
 
@@ -119,7 +120,7 @@ China venue master list — one row per venue. **3,549 rows.**
 | `lng` | number | degrees | WGS-84 longitude. Commercial venues are blank by policy. 656 of 3,549 rows carry a point. |
 | `lat` | number | degrees | WGS-84 latitude; same policy as `lng`. |
 | `status` | enum | — | Operating status: `open`, `closed`, `renovating`, `under_construction`, `unknown`. `unknown` means not verified — not closed. See “Status model”. |
-| `status_source` | enum | — | Evidence type: `derived_from_hotels_asia`, `third_party_listing`, `official_site`, `retired_list`, `not_verified`, `no_source_link`. See “Status model”. |
+| `status_source` | enum | — | Evidence type: `derived_from_hotels_asia`, `third_party_listing`, `official_site`, `retired_list`, `not_verified`, `no_source_link`, `public_2026_activity`. See “Status model”. |
 | `status_asof` | date | — | Date of the evidence, YYYY-MM-DD. |
 | `hotel_id_ref` | string | — | For the 441 venues that also appear in hotels.public.csv, the hotel `id` that points here; empty otherwise. Lets readers reproduce the de-duplication behind the 6,146 headline. |
 

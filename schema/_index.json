@@ -1,5 +1,5 @@
 {
-  "release": "v1.0.1 (2026-10-29)",
+  "release": "v1.0.2 (2026-12-28)",
   "generated_from": "data",
   "rules": {
     "encoding": "UTF-8 no BOM",
@@ -26,7 +26,7 @@
       "rows": 559,
       "columns": 15,
       "primary_key": "venue_id",
-      "sha256": "a585f1bdecb4aebaf4f870fd0f0b9854e7a68e4baec31a9229978130e2d15024"
+      "sha256": "1b7b669932760e7d44d82ad9aac25b34d9706f42365d9b8e145605452bb9d40a"
     },
     "cases.csv": {
       "schema": "schema/cases.schema.json",
@@ -61,7 +61,7 @@
       "rows": 3549,
       "columns": 17,
       "primary_key": "master_id",
-      "sha256": "def1debe7fd7852eea7ffca02eaa197d859577e68ba215700b8920b75c1a64bc"
+      "sha256": "d5232a1dad95466b1907cff8ddf99d11dd1b53695fc7f7b585318a46a0e6d46f"
     },
     "whitelist-v2.csv": {
       "schema": "schema/whitelist-v2.schema.json",

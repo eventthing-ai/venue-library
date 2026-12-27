@@ -186,7 +186,7 @@
       "sha256": "cc77b39af8f2262f695743135d2641a3753c9f98f9bfae60090531446c20ba6c"
     },
     "venues.public.csv": {
-      "bytes": 598456,
+      "bytes": 598639,
       "cols": 17,
       "columns": [
         "master_id",
@@ -209,12 +209,13 @@
       ],
       "quarantined": [],
       "rows": 3549,
-      "sha256": "def1debe7fd7852eea7ffca02eaa197d859577e68ba215700b8920b75c1a64bc",
+      "sha256": "d5232a1dad95466b1907cff8ddf99d11dd1b53695fc7f7b585318a46a0e6d46f",
       "status_count": {
-        "closed": 2,
-        "open": 559,
-        "unknown": 2988
-      }
+        "closed": 4,
+        "open": 594,
+        "unknown": 2951
+      },
+      "status_source_note": "public_2026_activity = 2026 public activity/closure page as evidence (new enum value in v1.0.2; 35 open + 2 closed written; 5 own-case candidates excluded by default; 2026-12-10 recheck: SH065/SZ016 re-verified PASS; BJ070 added via China Daily 2026-09-14 / CE 2026-09-13 reports; recheck package)"
     },
     "whitelist-v2.csv": {
       "bytes": 7498,
@@ -230,11 +231,11 @@
       "sha256": "214b63abcb61f73e3fd5a6cb767b2d5c007b3636520ddafacca3b129941d6077"
     },
     "STATUS.md": {
-      "bytes": 2515,
-      "sha256": "f84f54dd04e9cea8af07a4d033ff68002ae8484d638b7f294f0018842fd52151"
+      "bytes": 3322,
+      "sha256": "3bcdc639ca1cf6dcce68e54a90b3989e39954cbf60c5625af0ce42ebeffdb180"
     }
   },
-  "generated_at": "2026-10-28",
+  "generated_at": "2026-12-09",
   "headline": {
     "hotels_45star": 3038,
     "overlap_by_ref": 441,
@@ -264,5 +265,7 @@
     "lineending": "LF",
     "pii": "value-level email/phone on ALL fields; hit => row quarantined",
     "star": "public hotels = 4-5 star only (3-star 1,246 kept internal)"
-  }
+  },
+  "supersedes": "v1.0.1",
+  "version": "v1.0.2"
 }

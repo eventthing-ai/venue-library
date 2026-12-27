@@ -33,6 +33,8 @@
         "null"
       ],
       "enum": [
+        "keep",
+        "strip",
         null
       ]
     },
@@ -52,7 +54,7 @@
     "action"
   ],
   "x-primary-key": "column",
-  "x-release": "v1.0.1 (2026-10-29)",
+  "x-release": "v1.0.2 (2026-12-28)",
   "x-row-count": 113,
   "x-column-count": 4,
   "x-sha256": "2018015671eeda3ce1ec19778736f7e9fd52d5cc43c3c0b069d9cfb5a76c6b37"

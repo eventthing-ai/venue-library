@@ -107,6 +107,8 @@
         "null"
       ],
       "enum": [
+        "zh",
+        "en",
         null
       ]
     },
@@ -149,7 +151,7 @@
     "url"
   ],
   "x-primary-key": "case_id",
-  "x-release": "v1.0.1 (2026-10-29)",
+  "x-release": "v1.0.2 (2026-12-28)",
   "x-row-count": 1309,
   "x-column-count": 14,
   "x-sha256": "b76264acf85e5585a6bad6a4e64c84a5adb9554467eb69fadfd4cd38deb2e191"

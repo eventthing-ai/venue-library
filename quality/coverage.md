@@ -38,7 +38,7 @@ A blank cell means **not published or not captured**, never `0` and never `N/A`.
 
 ## `venues.public.csv` — Public China venue directory
 
-3549 rows · 17 columns · sha256 `def1debe7fd7852e…`
+3549 rows · 17 columns · sha256 `d5232a1dad95466b…`
 
 | Column | Filled | Coverage |
 |---|---:|---:|
@@ -141,7 +141,7 @@ A blank cell means **not published or not captured**, never `0` and never `N/A`.
 
 ## `batch2-exhibition-centres-20261029.csv` — Batch 2 — exhibition centres (Asia)
 
-104 rows · 13 columns · sha256 `29edbecb5bd44197…`
+104 rows · 13 columns · sha256 `20ce9dff68e3a590…`
 
 | Column | Filled | Coverage |
 |---|---:|---:|
@@ -163,7 +163,7 @@ A blank cell means **not published or not captured**, never `0` and never `N/A`.
 
 ## `batch2-exhibition-halls-20261029.csv` — Batch 2 — exhibition halls
 
-797 rows · 13 columns · sha256 `8553a1d3be4396ef…`
+797 rows · 13 columns · sha256 `3982f66b4fd21c1d…`
 
 | Column | Filled | Coverage |
 |---|---:|---:|
@@ -185,7 +185,7 @@ A blank cell means **not published or not captured**, never `0` and never `N/A`.
 
 ## `batch3-sports-arts-retail-popup-racing-20261029.csv` — Batch 3 — sports, arts, retail & pop-up, racing
 
-559 rows · 15 columns · sha256 `a585f1bdecb4aeba…`
+559 rows · 15 columns · sha256 `1b7b669932760e7d…`
 
 | Column | Filled | Coverage |
 |---|---:|---:|
@@ -209,7 +209,7 @@ A blank cell means **not published or not captured**, never `0` and never `N/A`.
 
 ## `whitelist-v2.csv` — Public-layer column whitelist
 
-113 rows · 4 columns · sha256 `35a32a281ed7dc6a…`
+113 rows · 4 columns · sha256 `2018015671eeda3c…`
 
 | Column | Filled | Coverage |
 |---|---:|---:|
@@ -225,13 +225,13 @@ A blank cell means **not published or not captured**, never `0` and never `N/A`.
 | File | Rows | Columns | Coordinates | sha256 |
 |---|---:|---:|---:|---|
 | `hotels.public.csv` | 3038 | 23 | 49.1% | `b738e646c17ac497…` |
-| `venues.public.csv` | 3549 | 17 | 18.5% | `def1debe7fd7852e…` |
+| `venues.public.csv` | 3549 | 17 | 18.5% | `d5232a1dad95466b…` |
 | `cases.csv` | 1309 | 14 | — | `b76264acf85e5585…` |
 | `sample-80-halls-20261027.csv` | 2100 | 21 | — | `50011f2cd3373d3a…` |
 | `sample-80-venues-20261027.csv` | 80 | 15 | 50.0% | `cc77b39af8f2262f…` |
-| `batch2-exhibition-centres-20261029.csv` | 104 | 13 | — | `29edbecb5bd44197…` |
-| `batch2-exhibition-halls-20261029.csv` | 797 | 13 | — | `8553a1d3be4396ef…` |
-| `batch3-sports-arts-retail-popup-racing-20261029.csv` | 559 | 15 | — | `a585f1bdecb4aeba…` |
-| `whitelist-v2.csv` | 113 | 4 | — | `35a32a281ed7dc6a…` |
+| `batch2-exhibition-centres-20261029.csv` | 104 | 13 | — | `20ce9dff68e3a590…` |
+| `batch2-exhibition-halls-20261029.csv` | 797 | 13 | — | `3982f66b4fd21c1d…` |
+| `batch3-sports-arts-retail-popup-racing-20261029.csv` | 559 | 15 | — | `1b7b669932760e7d…` |
+| `whitelist-v2.csv` | 113 | 4 | — | `2018015671eeda3c…` |
 
 *EVENTTHING · Hong Kong · venue.eventthing.ai*

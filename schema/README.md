@@ -9,8 +9,8 @@ the public repository by `scripts/gen_schema.py`, so the schema cannot drift fro
 | `data/hotels.public.csv` | [`hotels.public.schema.json`](hotels.public.schema.json) | 3,038 | 23 |
 | `data/venues.public.csv` | [`venues.public.schema.json`](venues.public.schema.json) | 3,549 | 17 |
 | `data/sample-80-halls-20261027.csv` | [`sample-80-halls.schema.json`](sample-80-halls.schema.json) | 2,100 | 21 |
-| `data/sample-80-venues-20261027.csv` | [`sample-80-venues.schema.json`](sample-80-venues.schema.json) | 60 | 15 |
-| `data/whitelist-v2.csv` | [`whitelist-v2.schema.json`](whitelist-v2.schema.json) | 72 | 4 |
+| `data/sample-80-venues-20261027.csv` | [`sample-80-venues.schema.json`](sample-80-venues.schema.json) | 80 | 15 |
+| `data/whitelist-v2.csv` | [`whitelist-v2.schema.json`](whitelist-v2.schema.json) | 113 | 4 |
 
 `_index.json` carries the authoritative row counts, column counts and SHA-256 of the file each
 schema was generated from. Read it first if you need to know what you are looking at.

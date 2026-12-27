@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 OUT = os.path.join(ROOT, "schema")
 
-RELEASE = "v1.0.1 (2026-10-29)"
+RELEASE = "v1.0.2 (2026-12-28)"
 SCHEMA_BASE = "https://eventthings.ai/schema/"
 
 # Per-column type and range rules

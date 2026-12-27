@@ -88,6 +88,11 @@
         "null"
       ],
       "enum": [
+        "open",
+        "closed",
+        "renovating",
+        "under_construction",
+        "unknown",
         null
       ]
     },
@@ -137,7 +142,7 @@
     "source"
   ],
   "x-primary-key": "venue_id",
-  "x-release": "v1.0.1 (2026-10-29)",
+  "x-release": "v1.0.2 (2026-12-28)",
   "x-row-count": 104,
   "x-column-count": 13,
   "x-sha256": "20ce9dff68e3a5905b45bc8ae4d9f51edc7b2e6f229c6667677dea913c63a98c"

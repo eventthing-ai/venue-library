@@ -6,7 +6,7 @@ East Asia is the most active experiential marketing market in the world, especia
 
 Built for multilingual teams and FMCG marketing — not a tech-product database.
 
-**Current public release: `v1.0.1` (29 October 2026) — public directory layer: 3,549 China venues and 3,038 Asia 4–5 star hotels, plus two sample files in four depth groups.**
+**Current public release: `v1.0.2` (28 December 2026) — public directory layer: 3,549 China venues and 3,038 Asia 4–5 star hotels, plus two sample files in four depth groups. v1.0.2 adds 37 venue status records drawn from 2026 public activity evidence.**
 
 **DOI:** [10.5281/zenodo.23765999](https://doi.org/10.5281/zenodo.23765999) · **Hugging Face:** [datasets/eventthing/venue-library](https://huggingface.co/datasets/eventthing/venue-library) · **Kaggle:** [datasets/eventthing/venue-library](https://www.kaggle.com/datasets/eventthing/venue-library)
 
@@ -115,7 +115,7 @@ The web version of the library presents the same eight views, and its Cases view
 Every hotel and venue row carries `status`, `status_source` and `status_asof`.
 
 - **Hotels:** all 3,038 rows are `open` with `status_source = official_site_listed` — the property was listed on its brand's official site at build time. This is a listing signal, not a site visit.
-- **Venues:** `status` is given only where we hold a source: **559 of 3,549 (16%)** are `open` — 441 `derived_from_hotels_asia`, 102 `third_party_listing`, 16 `official_site` — 2 are `closed`, and **2,988 are `unknown`**. Every row names its `status_source`; `unknown` means **not verified** and is not treated as open.
+- **Venues:** `status` is given only where we hold a source: **594 of 3,549 (17%)** are `open` — 441 `derived_from_hotels_asia`, 102 `third_party_listing`, 16 `official_site`, 35 `public_2026_activity` — 4 are `closed` (2 `retired_list`, 2 `public_2026_activity`), and **2,951 are `unknown`**. Every row names its `status_source`; `unknown` means **not verified** and is not treated as open. `public_2026_activity` (new in v1.0.2) means a dated 2026 public activity page or closure report; see `data/STATUS.md`.
 - **Third-party listings:** 102 venues are `open` on the strength of a third-party listing whose link is withheld by policy. The evidence stays internal, so an `open` row without a `source_url` is expected in those cases.
 - **Samples:** the hall sample carries `status` and `status_asof` but not `status_source`; the venue-level sample carries no status column. The two main tables carry all three columns.
 

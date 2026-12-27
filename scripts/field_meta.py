@@ -17,7 +17,15 @@ STATUS_SOURCE = ['official_site_listed',
  'third_party_listing',
  'retired_list',
  'not_verified',
- 'no_source_link']
+ 'no_source_link',
+ 'public_2026_activity']
+
+CATEGORY = ['商业', '酒店', '会展', '体育', '特殊景点场地']
+GEO_PRECISION = ['venue', 'city_only', 'none']
+GROUP = ['sports', 'arts', 'retail', 'popup', 'racing']
+LANG = ['zh', 'en']
+DATA_LEVEL = ['official']
+ACTION = ['keep', 'strip']
 
 FILES = [
     {
@@ -42,13 +50,13 @@ FILES = [
             ('address_en', 'string', '—', 'Street address in English as published; blank when not published.'),
             ('lng', 'number', 'degrees', 'Longitude, WGS-84 (EPSG:4326). Recorded only when published by the source; never inferred. Bounds: -180 to 180.'),
             ('lat', 'number', 'degrees', 'Latitude, WGS-84. Recorded only when published by the source; never inferred. Bounds: -90 to 90.'),
-            ('geo_precision', 'enum', '—', '`venue` = property-level point; `city_only` = city known, coordinates withheld; `none` = no coordinates.'),
+            ('geo_precision', 'enum', '—', '`venue` = property-level point; `city_only` = city known, coordinates withheld; `none` = no coordinates.', GEO_PRECISION),
             ('website', 'string', '—', "URL of the hotel's official page."),
             ('updated_at', 'date', '—', 'Record update date, YYYY-MM-DD.'),
             ('license', 'string', '—', 'Data licence: `CC-BY-4.0`; credit EVENTTHING Venue Library.'),
             ('opening_year', 'integer', 'year', 'Four-digit opening year as published; blank when not published.'),
-            ('status', 'enum', '—', 'Operating status. One of `open`, `closed`, `renovating`, `under_construction`, `unknown`. See “Status model”.'),
-            ('status_source', 'enum', '—', 'Evidence type behind `status`. See “Status model”.'),
+            ('status', 'enum', '—', 'Operating status. One of `open`, `closed`, `renovating`, `under_construction`, `unknown`. See “Status model”.', STATUS),
+            ('status_source', 'enum', '—', 'Evidence type behind `status`. See “Status model”.', STATUS_SOURCE),
             ('status_asof', 'date', '—', 'Date of the evidence behind `status`, YYYY-MM-DD.'),
         ],
     },
@@ -62,7 +70,7 @@ FILES = [
             ('master_id', 'string', '—', 'Unique venue ID (e.g. BJ001). Primary key.'),
             ('name_zh', 'string', '—', 'Chinese venue name as published.'),
             ('name_en', 'string', '—', 'English venue name where the source publishes one; blank otherwise (641 of 3,549 rows).'),
-            ('category', 'enum', '—', 'Venue category: `商业` (commercial), `酒店` (hotel), `会展` (exhibition/convention), `体育` (sports), `特殊景点场地` (scenic/special site).'),
+            ('category', 'enum', '—', 'Venue category: `商业` (commercial), `酒店` (hotel), `会展` (exhibition/convention), `体育` (sports), `特殊景点场地` (scenic/special site).', CATEGORY),
             ('sub_type', 'string', '—', 'Finer type as recorded, e.g. `商场` (mall), `商业地产场地` (commercial property), `酒店会议设施` (hotel meeting facilities), `展览中心`, `体育场`.'),
             ('country', 'string', '—', 'Country in Chinese. All rows in this release are `中国`.'),
             ('province', 'string', '—', 'Province or municipality in Chinese; blank when not recorded.'),
@@ -72,8 +80,8 @@ FILES = [
             ('source_url', 'string', '—', 'Public source page for the record. Commercial venues are blank by policy: third-party deep links are not redistributed. 421 of 3,549 rows carry a URL.'),
             ('lng', 'number', 'degrees', 'WGS-84 longitude. Commercial venues are blank by policy. 656 of 3,549 rows carry a point.'),
             ('lat', 'number', 'degrees', 'WGS-84 latitude; same policy as `lng`.'),
-            ('status', 'enum', '—', 'Operating status: `open`, `closed`, `renovating`, `under_construction`, `unknown`. `unknown` means not verified — not closed. See “Status model”.'),
-            ('status_source', 'enum', '—', 'Evidence type: `derived_from_hotels_asia`, `third_party_listing`, `official_site`, `retired_list`, `not_verified`, `no_source_link`. See “Status model”.'),
+            ('status', 'enum', '—', 'Operating status: `open`, `closed`, `renovating`, `under_construction`, `unknown`. `unknown` means not verified — not closed. See “Status model”.', STATUS),
+            ('status_source', 'enum', '—', 'Evidence type: `derived_from_hotels_asia`, `third_party_listing`, `official_site`, `retired_list`, `not_verified`, `no_source_link`, `public_2026_activity`. See “Status model”.', STATUS_SOURCE),
             ('status_asof', 'date', '—', 'Date of the evidence, YYYY-MM-DD.'),
             ('hotel_id_ref', 'string', '—', 'For the 441 venues that also appear in hotels.public.csv, the hotel `id` that points here; empty otherwise. Lets readers reproduce the de-duplication behind the 6,146 headline.'),
         ],
@@ -95,7 +103,7 @@ FILES = [
             ('brand_en', 'string', '—', 'English brand name where the source gives one.'),
             ('year', 'integer', 'year', 'Four-digit year the case ran, as published.'),
             ('title', 'string', '—', 'Case title in the language of the source (`lang`). No body text is included.'),
-            ('lang', 'enum', '—', 'Language of `title`.'),
+            ('lang', 'enum', '—', 'Language of `title`.', LANG),
             ('source', 'string', '—', 'Publisher name: OnsiteClub or a media outlet. This is not a URL — the link is in `url`.'),
             ('published_at', 'date', '—', 'Publication date, YYYY-MM-DD, when derivable from the URL; blank otherwise.'),
             ('url', 'string', '—', 'Link to the original; no body text.'),
@@ -124,9 +132,9 @@ FILES = [
             ('capacity_reception_pax', 'integer', 'persons', 'Standing reception capacity as published.'),
             ('capacity_max_pax', 'integer', 'persons', 'Maximum capacity where the source gives only one number without a layout; not additive with the four layout capacities.'),
             ('source_url', 'string', '—', "Source page for this hotel's hall data; every row carries one."),
-            ('data_level', 'enum', '—', '`official` = parsed from the official site. Records flagged `suspect` are excluded from this sample.'),
+            ('data_level', 'enum', '—', '`official` = parsed from the official site. Records flagged `suspect` are excluded from this sample.', DATA_LEVEL),
             ('dims_qa', 'string', '—', 'Dimension QA note. Set when published area and length × width differ by more than 15%, so the two numbers are kept side by side. This is a caliber difference, not an error: the area is the published hall area (net exhibition area, or the sum of floors), while length × width is the building outline including walls, columns, plant rooms and circulation. Figures are never adjusted.'),
-            ('status', 'enum', '—', 'Status of the hotel the hall belongs to (`open` for every row in this sample). See “Status model”.'),
+            ('status', 'enum', '—', 'Status of the hotel the hall belongs to (`open` for every row in this sample). See “Status model”.', STATUS),
             ('status_asof', 'date', '—', 'Date of the status evidence, YYYY-MM-DD.'),
             ('updated_at', 'date', '—', 'Record update date, YYYY-MM-DD.'),
         ],
@@ -164,7 +172,7 @@ FILES = [
         "columns": [
             ('file', 'string', '—', 'Source table the rule applies to: an internal master name (`hotels-asia.csv`, `venues.csv`) or a public batch file name.'),
             ('column', 'string', '—', 'Source column name the rule applies to.'),
-            ('action', 'enum', '—', '`keep` = published in the public file; `strip` = withheld.'),
+            ('action', 'enum', '—', '`keep` = published in the public file; `strip` = withheld.', ACTION),
             ('note', 'string', '—', 'Why the column is kept or withheld (internal editorial note, published for transparency).'),
         ],
     },
@@ -183,7 +191,7 @@ FILES = [
             ('website', 'string', '—', 'Official site or contact page; blank when not published (14 of 104 rows).'),
             ('halls_count', 'integer', 'halls', 'Number of halls recorded for this venue in the hall file; 0 means no hall record was captured.'),
             ('halls_area_sqm', 'number', 'm²', "Sum of the areas recorded for this venue's halls, in square metres; blank when no hall area is published. Not the venue's published total exhibition area."),
-            ('status', 'enum', '—', '`open` / `closed` / `renovating` / `under_construction` / `unknown`; see the status model in `fields.md`.'),
+            ('status', 'enum', '—', '`open` / `closed` / `renovating` / `under_construction` / `unknown`; see the status model in `fields.md`.', STATUS),
             ('status_note', 'string', '—', 'Short note behind `status`, in Chinese; published as recorded.'),
             ('intro_zh', 'string', '—', 'Chinese profile text; blank when the source has no usable text (63 of 104 rows).'),
             ('intro_en', 'string', '—', 'English profile text written from the source, not machine-translated; blank when none.'),
@@ -219,7 +227,7 @@ FILES = [
         "required": ['group', 'venue_id', 'name_zh', 'city', 'country', 'status', 'source'],
         "pk": 'venue_id',
         "columns": [
-            ('group', 'enum', '—', 'Batch group: `sports` / `arts` / `retail` / `popup` / `racing`.'),
+            ('group', 'enum', '—', 'Batch group: `sports` / `arts` / `retail` / `popup` / `racing`.', GROUP),
             ('venue_id', 'string', '—', 'Public venue ID. Primary key.'),
             ('name_zh', 'string', '—', 'Venue name in Chinese, as published.'),
             ('city', 'string', '—', 'City in Chinese; blank on 1 row where the source gives none.'),
@@ -229,7 +237,7 @@ FILES = [
             ('area_text', 'string', '—', "Area as published, free text with the source's own unit (e.g. `建筑面积 120,000㎡`, `赛道 5.451 km / 16 弯`); blank when not published."),
             ('capacity_text', 'string', '—', 'Capacity, grade or case count as published, free text (e.g. seats, FIA grade, pop-up case count); blank when not published.'),
             ('open_year', 'string', '—', 'Opening year as published; may carry a parenthetical note (e.g. `2019（2019年8月开馆）`); blank when not published.'),
-            ('status', 'enum', '—', '`open` / `closed` / `renovating` / `under_construction` / `unknown`; see the status model in `fields.md`.'),
+            ('status', 'enum', '—', '`open` / `closed` / `renovating` / `under_construction` / `unknown`; see the status model in `fields.md`.', STATUS),
             ('status_note', 'string', '—', 'Short note behind `status`, in Chinese; blank on most rows (537 of 559).'),
             ('intro_zh', 'string', '—', 'Chinese profile text; blank when the source has no usable text (70 of 559 rows).'),
             ('intro_en', 'string', '—', 'English profile text written from the source, not machine-translated; blank when none (70 of 559 rows).'),

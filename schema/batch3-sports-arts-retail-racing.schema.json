@@ -15,6 +15,11 @@
         "null"
       ],
       "enum": [
+        "sports",
+        "arts",
+        "retail",
+        "popup",
+        "racing",
         null
       ]
     },
@@ -108,6 +113,11 @@
         "null"
       ],
       "enum": [
+        "open",
+        "closed",
+        "renovating",
+        "under_construction",
+        "unknown",
         null
       ]
     },
@@ -158,8 +168,8 @@
     "source"
   ],
   "x-primary-key": "venue_id",
-  "x-release": "v1.0.1 (2026-10-29)",
+  "x-release": "v1.0.2 (2026-12-28)",
   "x-row-count": 559,
   "x-column-count": 15,
-  "x-sha256": "a585f1bdecb4aebaf4f870fd0f0b9854e7a68e4baec31a9229978130e2d15024"
+  "x-sha256": "1b7b669932760e7d44d82ad9aac25b34d9706f42365d9b8e145605452bb9d40a"
 }

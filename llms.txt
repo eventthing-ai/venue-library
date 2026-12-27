@@ -15,14 +15,14 @@ Everything below is data and schema. There is no API key, no login and no rate l
   `status` / `status_source` / `status_asof`.
 - [China venue directory](data/venues.public.csv): 3,549 rows × 17 columns. Name, category/sub-type,
   province/city/district, address, source link where policy allows, coordinates where publishable, status.
-  Status: open 559 / closed 2 / unknown 2,988.
+  Status: open 594 / closed 4 / unknown 2,951 (v1.0.2).
 - [80-hotel hall sample](data/sample-80-halls-20261027.csv): 2,100 rows × 21 columns. Hall area,
   length, width, ceiling height, four layout capacities plus maximum, source URL on every row.
 - [Case index](data/cases.csv): 1,309 rows × 14 columns. 1,303 cases attached to 525 venues
   (up to 3 per venue) plus 6 media pages without a venue, 2015–2026; venue, brand, year, title,
   publisher, date and a link to the original. Links only — no body text.
 - [80-hotel venue sample](data/sample-80-venues-20261027.csv): 80 rows × 15 columns. One row per hotel.
-- [Column whitelist](data/whitelist-v2.csv): 72 rules recording which internal columns were kept or withheld.
+- [Column whitelist](data/whitelist-v2.csv): 113 rules recording which internal columns were kept or withheld.
 
 All CSVs are UTF-8 without BOM, comma separated, LF line endings, one header row. Empty string and
 `null` are equivalent. Numbers are stored as CSV text; parse them before comparing.
@@ -33,7 +33,7 @@ All CSVs are UTF-8 without BOM, comma separated, LF line endings, one header row
 - JSON Schema per file: `schema/hotels.public.schema.json`, `schema/venues.public.schema.json`,
   `schema/cases.schema.json`, `schema/sample-80-halls.schema.json`, `schema/sample-80-venues.schema.json`,
   `schema/whitelist-v2.schema.json`.
-- [Field reference](fields.md): the meaning and unit of every column, in English, Chinese and French.
+- [Field reference](fields.md): the meaning and unit of every column, in English.
 - [Coordinates note](docs/coordinates.md): all coordinates are WGS-84; what a blank coordinate means.
 - [Coverage](quality/coverage.md): what is filled and what is still missing, by file and column.
 

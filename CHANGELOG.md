@@ -3,6 +3,20 @@
 Version numbers follow the public release (`v1.0.x`). The repository content is the public layer:
 a directory plus schema, not the internal masters.
 
+## v1.0.2 — 28 December 2026 — venue status update
+
+- **`data/venues.public.csv`** — 37 venue status rows updated from 2026 public activity evidence:
+  35 `open` and 2 `closed`, all with `status_source = public_2026_activity` and
+  `status_asof = 2026-10-28`. Only the `status`, `status_source` and `status_asof` columns changed;
+  the other 3,512 rows are byte-identical.
+- After the update: **open 594 / closed 4 / unknown 2,951** (3,549 venues).
+- New `status_source` value `public_2026_activity` — a dated 2026 public activity page or closure
+  report as evidence. Schema, fields.md, validate.py and README updated with it.
+- `data/STATUS.md` and `data/manifest.json` updated; the package stays 12 files.
+- `data/manifest.json`, `schema/`, `fields.md` and `quality/coverage.md` regenerated; the stale
+  SHA-256 of `batch3-sports-arts-retail-popup-racing-20261029.csv` in `schema/_index.json` and
+  `quality/coverage.md` is corrected.
+
 ## 2026-10-28 — case index added; 39 hall dimensions restored
 
 ### Data

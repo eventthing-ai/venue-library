@@ -164,7 +164,7 @@
     "license"
   ],
   "x-primary-key": "venue_id",
-  "x-release": "v1.0.1 (2026-10-29)",
+  "x-release": "v1.0.2 (2026-12-28)",
   "x-row-count": 80,
   "x-column-count": 15,
   "x-sha256": "cc77b39af8f2262f695743135d2641a3753c9f98f9bfae60090531446c20ba6c"

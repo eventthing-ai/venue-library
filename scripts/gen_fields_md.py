@@ -17,7 +17,7 @@ from field_meta import FILES
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 OUT = os.path.join(ROOT, "fields.md")
-RELEASE = "v1.0.1 (2026-10-29)"
+RELEASE = "v1.0.2 (2026-12-28)"
 
 STATUS_VALUES = [
     ("open", "Operating",
@@ -47,6 +47,8 @@ STATUS_SOURCES = [
      "No check performed → `unknown`."),
     ("no_source_link", "venues.public.csv",
      "Previously marked open but no source link survived policy screening → downgraded to `unknown`."),
+    ("public_2026_activity", "venues.public.csv",
+     "A 2026 public activity page or closure report (official, government, organiser or media) dated on or before `status_asof` → `open` or `closed`. Added in v1.0.2."),
 ]
 
 

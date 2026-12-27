@@ -168,6 +168,7 @@
         "null"
       ],
       "enum": [
+        "official",
         null
       ]
     },
@@ -189,6 +190,11 @@
         "null"
       ],
       "enum": [
+        "open",
+        "closed",
+        "renovating",
+        "under_construction",
+        "unknown",
         null
       ]
     },
@@ -224,7 +230,7 @@
     "status_asof"
   ],
   "x-primary-key": "room_id",
-  "x-release": "v1.0.1 (2026-10-29)",
+  "x-release": "v1.0.2 (2026-12-28)",
   "x-row-count": 2100,
   "x-column-count": 21,
   "x-sha256": "50011f2cd3373d3ae38a69685d11e5bb72e845c0aaca922dc7c5aa85cbdbbf07"

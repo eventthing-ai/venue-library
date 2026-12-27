@@ -42,6 +42,11 @@
         "null"
       ],
       "enum": [
+        "商业",
+        "酒店",
+        "会展",
+        "体育",
+        "特殊景点场地",
         null
       ]
     },
@@ -139,18 +144,31 @@
         "null"
       ],
       "enum": [
+        "open",
+        "closed",
+        "renovating",
+        "under_construction",
+        "unknown",
         null
       ]
     },
     "status_source": {
       "title": "status_source",
       "x-unit": "—",
-      "description": "Evidence type: `derived_from_hotels_asia`, `third_party_listing`, `official_site`, `retired_list`, `not_verified`, `no_source_link`. See “Status model”.",
+      "description": "Evidence type: `derived_from_hotels_asia`, `third_party_listing`, `official_site`, `retired_list`, `not_verified`, `no_source_link`, `public_2026_activity`. See “Status model”.",
       "type": [
         "string",
         "null"
       ],
       "enum": [
+        "official_site_listed",
+        "official_site",
+        "derived_from_hotels_asia",
+        "third_party_listing",
+        "retired_list",
+        "not_verified",
+        "no_source_link",
+        "public_2026_activity",
         null
       ]
     },
@@ -185,8 +203,8 @@
     "status_asof"
   ],
   "x-primary-key": "master_id",
-  "x-release": "v1.0.1 (2026-10-29)",
+  "x-release": "v1.0.2 (2026-12-28)",
   "x-row-count": 3549,
   "x-column-count": 17,
-  "x-sha256": "def1debe7fd7852eea7ffca02eaa197d859577e68ba215700b8920b75c1a64bc"
+  "x-sha256": "d5232a1dad95466b1907cff8ddf99d11dd1b53695fc7f7b585318a46a0e6d46f"
 }

@@ -156,6 +156,9 @@
         "null"
       ],
       "enum": [
+        "venue",
+        "city_only",
+        "none",
         null
       ]
     },
@@ -208,6 +211,11 @@
         "null"
       ],
       "enum": [
+        "open",
+        "closed",
+        "renovating",
+        "under_construction",
+        "unknown",
         null
       ]
     },
@@ -220,6 +228,14 @@
         "null"
       ],
       "enum": [
+        "official_site_listed",
+        "official_site",
+        "derived_from_hotels_asia",
+        "third_party_listing",
+        "retired_list",
+        "not_verified",
+        "no_source_link",
+        "public_2026_activity",
         null
       ]
     },
@@ -250,7 +266,7 @@
     "status_asof"
   ],
   "x-primary-key": "id",
-  "x-release": "v1.0.1 (2026-10-29)",
+  "x-release": "v1.0.2 (2026-12-28)",
   "x-row-count": 3038,
   "x-column-count": 23,
   "x-sha256": "b738e646c17ac497e2cd436c9c2a279aae674627c75b343a82da564420c9e94c"

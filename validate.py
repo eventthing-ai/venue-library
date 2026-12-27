@@ -35,6 +35,7 @@ STATUS = {"open", "closed", "renovating", "under_construction", "unknown"}
 STATUS_SOURCE = {
     "official_site_listed", "derived_from_hotels_asia", "third_party_listing",
     "official_site", "retired_list", "not_verified", "no_source_link",
+    "public_2026_activity",
 }
 
 # file -> (key column, required columns, numeric columns)
